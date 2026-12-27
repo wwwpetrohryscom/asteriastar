@@ -39,7 +39,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -61,15 +61,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
             id="mobile-menu"
             className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-bg/95 px-5 py-6 backdrop-blur-xl [top:calc(var(--ecosystem-bar-height)+var(--site-header-height))]"
           >
-          <nav aria-label="Primary" className="flex flex-col gap-6">
-            {/*
-              Direct destinations first.
-
-              The mobile menu renders every group in order, and the first of them — Explore — is
-              roughly eighty links long. A Journal entry left in source order landed 74th of 118: in
-              the menu, technically, and past the point anyone scrolls. Groups that ARE a destination
-              are pulled to the top instead, where a single tap reaches them.
-            */}
+          <nav aria-label="Primary" onClick={e => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="flex flex-col gap-6">
             {groups.some((g) => g.href) && (
               <ul className="flex flex-col border-b border-white/10 pb-4">
                 {groups

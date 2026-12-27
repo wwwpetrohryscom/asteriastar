@@ -17,8 +17,8 @@ export interface StarDiscovery {
 const LIMIT = 250;
 
 export const STAR_DISCOVERIES: StarDiscovery[] = [
-  { slug: "brightest", title: "Brightest Stars", description: "The brightest stars in Earth's night sky, ordered by apparent magnitude.", metric: "magnitude", get: () => engine.star.brightest(LIMIT) },
-  { slug: "nearest", title: "Nearest Stars", description: "The closest stars to the Solar System, ordered by distance.", metric: "distance", get: () => engine.star.nearest(LIMIT) },
+  { slug: "brightest", title: "Brightest Stars", description: "The brightest stars in this HYG selection, ordered by apparent magnitude. Named profiles such as Sirius are listed separately in the star catalog.", metric: "magnitude", get: () => engine.star.brightest(LIMIT) },
+  { slug: "nearest", title: "Nearest Stars", description: "The closest stars in this HYG selection, ordered by distance. See the star catalog for separate profiles such as Proxima Centauri.", metric: "distance", get: () => engine.star.nearest(LIMIT) },
   { slug: "variable", title: "Variable Stars", description: "Stars whose brightness changes over time.", metric: "magnitude", get: () => engine.star.variableStars(LIMIT) },
   { slug: "multiple", title: "Multiple Star Systems", description: "Stars that belong to binary or multiple systems.", metric: "magnitude", get: () => engine.star.multipleStars(LIMIT) },
   { slug: "northern", title: "Stars of the Northern Sky", description: "Bright stars best seen from the Northern Hemisphere.", metric: "magnitude", get: () => engine.star.byHemisphere("northern", LIMIT) },

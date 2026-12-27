@@ -37,14 +37,17 @@ type Case = {
 
 /** The queries named in the product brief, plus the typo variants. */
 const CASES: Case[] = [
+  { q: "Stars", expect: "/stars", within: 1 },
+  { q: "Galaxies", expect: "/galaxies", within: 1 },
+  { q: "Catalogs", expect: "/catalogs", within: 1 },
   { q: "Sun", expect: "/explore/entity/star/sun", within: 3, note: "leading-article title" },
   { q: "Moon", expect: "/explore/entity/moon/the-moon", within: 3, note: "leading-article title" },
   { q: "Mars", expect: "mars", within: 2 },
   { q: "Jupiter", expect: "jupiter", within: 2 },
-  { q: "M31", expect: "andromeda", within: 2, note: "Messier identifier" },
-  { q: "Messier 31", expect: "andromeda", within: 3 },
-  { q: "Andromeda", expect: "andromeda", within: 5 },
-  { q: "NGC 224", expect: "andromeda", within: 2, note: "NGC identifier" },
+  { q: "M31", expect: "/deep-sky/messier-31", within: 2, note: "Messier identifier" },
+  { q: "Messier 31", expect: "/deep-sky/messier-31", within: 3 },
+  { q: "Andromeda", expect: "/deep-sky/messier-31", within: 5 },
+  { q: "NGC 224", expect: "/deep-sky/messier-31", within: 2, note: "NGC identifier" },
   { q: "Betelgeuse", expect: "betelgeuse", within: 2 },
   { q: "Sirius", expect: "sirius", within: 2 },
   { q: "TRAPPIST-1", expect: "trappist-1", within: 3 },
@@ -69,18 +72,18 @@ const CASES: Case[] = [
   { q: "M1", expect: "crab", within: 3, note: "must not collide with spectral class M1" },
 
   /* identifier forms that must normalise to the same thing */
-  { q: "m 31", expect: "andromeda", within: 3, note: "spaced identifier" },
-  { q: "ngc224", expect: "andromeda", within: 3, note: "unspaced identifier" },
+  { q: "m 31", expect: "/deep-sky/messier-31", within: 3, note: "spaced identifier" },
+  { q: "ngc224", expect: "/deep-sky/messier-31", within: 3, note: "unspaced identifier" },
   { q: "HD 128620", expect: "rigil-kentaurus", within: 3, note: "Henry Draper number" },
 
   /* partial / prefix queries */
   { q: "betel", expect: "betelgeuse", within: 3 },
   { q: "trapp", expect: "trappist", within: 5 },
-  { q: "andro", expect: "andromeda", within: 6 },
+  { q: "andro", expect: "/deep-sky/messier-31", within: 6 },
 
   /* typo tolerance — must still land the intended page */
   { q: "betelgeuze", expect: "betelgeuse", within: 4, note: "typo" },
-  { q: "andromeda galexy", expect: "andromeda", within: 5, note: "typo" },
+  { q: "andromeda galexy", expect: "/deep-sky/messier-31", within: 5, note: "typo" },
   { q: "plieades", expect: "pleiades", within: 5, note: "transposition" },
   { q: "jupiter planet", expect: "jupiter", within: 6, note: "extra token" },
   { q: "halleys comet", expect: "halley", within: 6, note: "missing apostrophe" },

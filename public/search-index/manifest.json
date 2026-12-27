@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "total": 7761,
-  "checksum": "8a6707b6",
+  "total": 7758,
+  "checksum": "493e3fde",
   "shards": [
     {
       "shard": "core",
-      "count": 1691,
-      "checksum": "db50021a",
+      "count": 1688,
+      "checksum": "372f9884",
       "path": "/search-index/core.json"
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "groups": {
-    "reference": 107,
-    "deep-sky": 897,
+    "reference": 108,
+    "deep-sky": 893,
     "solar-system": 313,
     "history": 330,
     "observatories": 239,

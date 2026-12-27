@@ -91,6 +91,7 @@ import {
   starPath,
   starDiscoveryPath,
   starCategoryPath,
+  constellationStarsPath,
   solarBodyPath,
   solarDiscoveryPath,
   deepSkyPath,
@@ -288,10 +289,9 @@ import { CONTRIBUTE_SLUGS } from "@/platform/contributions";
  * can be split with generateSitemaps without changing the data source.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl(ROUTES.home), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl(ROUTES.catalogs) },
     { url: absoluteUrl(ROUTES.explore), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl(ROUTES.discover), changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl(ROUTES.entityIndex), changeFrequency: "weekly", priority: 0.6 },
@@ -352,7 +352,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl(ROUTES.stars), changeFrequency: "weekly", priority: 0.8 },
     ...engine.star.all().map((s) => ({ url: absoluteUrl(starPath(s.slug)), changeFrequency: "yearly" as const, priority: 0.5 })),
     ...STAR_DISCOVERIES.map((d) => ({ url: absoluteUrl(starDiscoveryPath(d.slug)), changeFrequency: "monthly" as const, priority: 0.6 })),
-    // Per-constellation star-list pages canonicalize to /constellations/{slug} (Program W), so they are not listed here.
+    ...engine.star.constellations().map(({ def }) => ({ url: absoluteUrl(constellationStarsPath(def.slug)) })),
     ...engine.star.categories().map((c) => ({ url: absoluteUrl(starCategoryPath(c.category)), changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 
@@ -928,12 +928,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (["nebula", "star_cluster", "galaxy", "supernova_remnant"].includes(type)) {
       candidates.push(absoluteUrl(deepSkyPath(slug)), absoluteUrl(`/galaxies/${slug}`), absoluteUrl(`/deep-sky-encyclopedia/${slug}`));
     }
+    const object = engine.deepSky.get(entityId);
+    if (object) candidates.push(absoluteUrl(deepSkyPath(object.slug)));
     if (type === "comet") candidates.push(absoluteUrl(cometPath(slug)));
     if (type === "asteroid") candidates.push(absoluteUrl(asteroidPath(slug)));
     for (const c of candidates) imageByUrl.set(c, [...new Set([...(imageByUrl.get(c) ?? []), ...abs])]);
   }
 
-  return [
+  const routes: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...sectionRoutes,
     ...categoryRoutes,
@@ -1013,10 +1015,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cosmologyRoutes,
     ...skyRoutes,
     ...imageRoutes,
-  ].map((entry) => {
+  ];
+
+  // A hub may also be a taxonomy section (e.g. /calculators).
+  // Keep the first URL and never report a rebuild as a content edit.
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of routes) if (!unique.has(entry.url)) unique.set(entry.url, entry);
+  return Array.from(unique.values(), (entry) => {
     const images = imageByUrl.get(entry.url);
     return {
-      lastModified: now,
       ...entry,
       ...(images && images.length ? { images } : {}),
     };

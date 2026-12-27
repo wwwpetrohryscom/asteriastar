@@ -12,6 +12,7 @@ import type { Category, Section } from "@/lib/content/types";
 
 export const ROUTES = {
   home: "/",
+  catalogs: "/catalogs",
   about: "/about",
   editorialPolicy: "/editorial-policy",
   sourcesPolicy: "/sources-policy",
