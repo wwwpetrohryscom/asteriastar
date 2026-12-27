@@ -7,8 +7,8 @@ import type { NavGroup } from "@/lib/navigation";
 /**
  * Premium grouped mega-menu (desktop). A small number of group triggers each
  * reveal a multi-column panel. Accessible disclosure: triggers are real buttons
- * with aria-expanded; the panel opens on hover, click, or keyboard focus and
- * closes on Escape, blur-out, or mouse-leave. The header stays uncluttered;
+ * with aria-expanded; the panel opens on click or keyboard activation and
+ * closes on Escape, focus leaving the menu. The header stays uncluttered;
  * depth lives in the panels.
  */
 export function PlatformNav({ groups }: { groups: NavGroup[] }) {
@@ -17,13 +17,12 @@ export function PlatformNav({ groups }: { groups: NavGroup[] }) {
   return (
     <nav
       aria-label="Primary"
-      className="hidden lg:block"
-      onMouseLeave={() => setOpenId(null)}
+      className="hidden xl:block"
     >
       <ul className="flex items-center gap-0.5">
         {groups.map((group) =>
           group.href ? (
-            <li key={group.id}>
+            <li key={group.id} onMouseEnter={() => setOpenId(null)}>
               {/* A direct-link group may point at another application on this hostname — the
                   Journal does. NavItem picks the anchor over the router for those. */}
               <NavItem
@@ -37,8 +36,7 @@ export function PlatformNav({ groups }: { groups: NavGroup[] }) {
           ) : (
             <li
               key={group.id}
-              className="relative"
-              onMouseEnter={() => setOpenId(group.id)}
+              className="static"
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node)) {
                   setOpenId((v) => (v === group.id ? null : v));
@@ -50,10 +48,8 @@ export function PlatformNav({ groups }: { groups: NavGroup[] }) {
             >
               <button
                 type="button"
-                aria-haspopup="true"
                 aria-expanded={openId === group.id}
-                onClick={() => setOpenId((v) => (v === group.id ? null : group.id))}
-                onFocus={() => setOpenId(group.id)}
+                onClick={() => setOpenId(v => v === group.id ? null : group.id)}
                 className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-white/5 hover:text-fg aria-expanded:bg-white/5 aria-expanded:text-fg"
               >
                 {group.label}
@@ -70,13 +66,14 @@ export function PlatformNav({ groups }: { groups: NavGroup[] }) {
               </button>
 
               <div
-                className={`absolute right-0 top-full z-50 pt-2 transition duration-150 ${
+                onClick={e => { if ((e.target as HTMLElement).closest("a")) setOpenId(null); }}
+                className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-2 transition duration-150 ${
                   openId === group.id ? "block opacity-100" : "hidden opacity-0"
                 }`}
               >
-                <div className="flex gap-8 rounded-lg border border-silver/12 bg-bg-elevated/95 p-5 shadow-[0_22px_80px_rgba(0,0,0,0.34)] backdrop-blur-xl">
+                <div className="flex max-h-[calc(100dvh-var(--global-header-offset)-1rem)] w-[min(94vw,54rem)] gap-6 overflow-y-auto rounded-lg border border-silver/12 bg-bg-elevated/95 p-5 shadow-[0_22px_80px_rgba(0,0,0,0.34)] backdrop-blur-xl">
                   {group.columns?.map((col) => (
-                    <div key={col.title} className="min-w-44">
+                    <div key={col.title} className="min-w-44 flex-1">
                       <p className="px-2 pb-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-faint">{col.title}</p>
                       <ul className="space-y-0.5">
                         {col.links.map((link) => (

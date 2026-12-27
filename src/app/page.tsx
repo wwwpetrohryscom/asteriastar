@@ -4,18 +4,15 @@ import type { ReactNode } from "react";
 import { SectionGrid } from "@/components/sections/SectionGrid";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { CatalogCards } from "@/components/catalog/CatalogCards";
 import { HeroSearch } from "@/components/site/HeroSearch";
 import { KnowledgeGraphPreview } from "@/components/graph/KnowledgeGraphPreview";
-import { HeroCarousel, type HeroSlide } from "@/components/home/HeroCarousel";
 import { PhotoOfDay } from "@/components/home/PhotoOfDay";
 import { JournalLatest } from "@/components/home/JournalLatest";
-import { getAllSections, REGISTRY_STATS } from "@/lib/content/registry";
+import { getAllSections } from "@/lib/content/registry";
 import { getHeroImageForEntity } from "@/lib/media/registry";
 import { IMAGE_LICENSE_LABELS } from "@/lib/media/types";
-import { ENTRY_STATS } from "@/content/entries";
-import { GRAPH_STATS } from "@/knowledge-graph";
-import { sectionPath, topicPath, ROUTES } from "@/lib/routes";
+import { deepSkyPath, sectionPath, ROUTES } from "@/lib/routes";
 
 /*
  * Regenerate daily so the Astronomy Photo of the Day advances automatically.
@@ -27,15 +24,6 @@ import { sectionPath, topicPath, ROUTES } from "@/lib/routes";
  * the ceiling, and as the answer to "how stale can the rest of the page get".
  */
 export const revalidate = 86400;
-
-const POPULAR_TOPICS = [
-  ["stars", "Stars"],
-  ["planets", "Planets"],
-  ["galaxies", "Galaxies"],
-  ["missions", "Missions"],
-  ["telescopes", "Telescopes"],
-  ["constellations", "Constellations"],
-] as const;
 
 function pic(entityId: string) {
   const h = getHeroImageForEntity(entityId);
@@ -56,18 +44,9 @@ function Kicker({ children }: { children: ReactNode }) {
   );
 }
 
-// Rotating hero observations.
-const HERO_SOURCES = [
-  { id: "nebula:ngc-3372", object: "Cosmic Cliffs · Carina Nebula", href: "/deep-sky/ngc-3372" },
-  { id: "galaxy:andromeda-galaxy", object: "Andromeda Galaxy", href: "/explore/entity/galaxy/andromeda-galaxy" },
-  { id: "planet:jupiter", object: "Jupiter · Hubble", href: "/solar-system/jupiter" },
-  { id: "nebula:crab-nebula", object: "Crab Nebula", href: "/explore/entity/nebula/crab-nebula" },
-  { id: "nebula:eagle-nebula", object: "Pillars of Creation", href: "/explore/entity/nebula/eagle-nebula" },
-] as const;
-
 // Featured image cards.
 const FEATURED = [
-  { id: "galaxy:andromeda-galaxy", href: "/explore/entity/galaxy/andromeda-galaxy", cat: "Galaxy", blurb: "The nearest large spiral to the Milky Way, imaged across the spectrum." },
+  { id: "galaxy:andromeda-galaxy", href: deepSkyPath("messier-31"), cat: "Galaxy", blurb: "The nearest large spiral to the Milky Way, imaged across the spectrum." },
   { id: "nebula:crab-nebula", href: "/explore/entity/nebula/crab-nebula", cat: "Supernova remnant", blurb: "The expanding wreck of a star seen exploding in 1054 CE." },
   { id: "planet:jupiter", href: "/solar-system/jupiter", cat: "Planet", blurb: "The Solar System's largest world and its centuries-old storm." },
   { id: "space_telescope:james-webb-space-telescope", href: "/astronomy/space-telescopes/james-webb-space-telescope", cat: "Space telescope", blurb: "Infrared eyes on the earliest galaxies and forming stars." },
@@ -86,11 +65,7 @@ const HUB_IMAGE: Record<string, string> = {
 export default function HomePage() {
   const sections = getAllSections();
 
-  const heroSlides: HeroSlide[] = [];
-  for (const s of HERO_SOURCES) {
-    const img = pic(s.id);
-    if (img) heroSlides.push({ url: img.url, blurDataURL: img.blurDataURL, object: s.object, credit: img.credit, href: s.href });
-  }
+  const hero = pic("galaxy:andromeda-galaxy");
 
   const hubCards = sections.map((section) => {
     const img = HUB_IMAGE[section.slug] ? pic(HUB_IMAGE[section.slug]) : null;
@@ -106,54 +81,58 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ── Cinematic rotating hero ── */}
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <HeroCarousel slides={heroSlides} />
-        <Container className="flex min-h-[80svh] flex-col justify-end pb-14 pt-24 sm:pb-24">
-          <div className="max-w-3xl">
-            <p className="mb-4 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
-              <span aria-hidden className="inline-block h-3 w-1 rounded-full bg-nasa-red" />
-              Astronomy knowledge platform
-            </p>
-            <h1 className="font-display text-5xl font-bold leading-[1.02] text-white sm:text-7xl lg:text-8xl">
-              Everything <span className="text-nasa">Above Earth</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-              A premium, source-first atlas of the universe — planets, moons, galaxies, nebulae, missions and
-              observatories — with real scientific imagery on every page.
-            </p>
-            <div className="mt-8 max-w-2xl">
-              <HeroSearch />
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-white/60">Browse:</span>
-              {POPULAR_TOPICS.map(([slug, label]) => (
-                <Link
-                  key={slug}
-                  href={topicPath(slug)}
-                  className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-white/85 backdrop-blur-md transition hover:border-nasa-red/70 hover:text-white"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={ROUTES.explore}>Explore the universe</Button>
-              <Button href={ROUTES.gallery} variant="secondary">Image gallery</Button>
-            </div>
-            <p className="mt-8 max-w-2xl border-t border-white/15 pt-5 text-sm text-white/55">
-              {REGISTRY_STATS.categoryCount} topic areas · {ENTRY_STATS.total} entries · {GRAPH_STATS.entityCount} graph entities · {GRAPH_STATS.relationCount} mapped connections
-            </p>
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-black">
+        {hero && (
+          <div className="absolute inset-y-0 right-0 -z-10 w-full sm:w-[78%] lg:w-[67%]">
+            <Image src={hero.url} alt={hero.alt} fill preload sizes="(min-width:1024px) 67vw, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-linear-to-r from-black via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black via-black/55 to-transparent sm:via-transparent" />
           </div>
+        )}
+        <Container className="relative pt-24 pb-16 sm:py-20 lg:py-24">
+          <Kicker>Interactive sky atlas</Kicker>
+          <h1 className="mt-4 max-w-2xl text-[clamp(3.2rem,6.6vw,6.25rem)] leading-[0.98] font-bold tracking-[-0.045em]">
+            Explore the<br />night sky
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
+            Find a star, trace a constellation or see how a distant galaxy looks through a telescope.
+          </p>
+          <div className="mt-7 max-w-lg"><HeroSearch /></div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 text-sm">
+            <span className="text-faint">Try</span>
+            {[
+              ["Sirius", "/astronomy/stars/sirius"],
+              ["Andromeda", deepSkyPath("messier-31")],
+              ["Orion", "/constellations/orion"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="py-1 underline decoration-white/40 underline-offset-4 hover:decoration-white">{label}</Link>
+            ))}
+          </div>
+          {hero && <Link href={deepSkyPath("messier-31")} className="absolute right-5 bottom-4 text-xs text-faint hover:underline sm:right-8 sm:bottom-7 sm:text-right">
+            M31 · Andromeda Galaxy ↗
+            <span className="mt-1 hidden text-[11px] text-white/65 sm:block">{hero.credit}</span>
+          </Link>}
         </Container>
       </section>
+      <Container className="mt-9">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold sm:text-3xl">Browse catalogs</h2>
+          <Link href={ROUTES.catalogs} className="shrink-0 py-2 text-sm text-faint hover:underline">All catalogs →</Link>
+        </div>
+        <CatalogCards />
+        <div className="mt-5 flex flex-wrap gap-x-6 text-sm">
+          {[[ROUTES.constellations, "Constellations"], [ROUTES.exoplanets, "Exoplanets"], [ROUTES.deepSky, "Deep sky"], [ROUTES.skyAtlas, "Sky atlas"], [ROUTES.learn, "Learning paths"], [ROUTES.gallery, "Image gallery"]].map(([href, label]) => (
+            <Link key={href} href={href} className="py-2 text-faint hover:underline">{label} →</Link>
+          ))}
+        </div>
+      </Container>
 
       {/* ── Featured observations ── */}
       <Container className="mt-16">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <Kicker>Featured</Kicker>
-            <h2 className="mt-1 font-display text-2xl font-bold text-fg sm:text-3xl">Real objects, real imagery</h2>
+            <h2 className="mt-1 font-display text-2xl font-bold text-fg sm:text-3xl">Featured observations</h2>
           </div>
           <Link href={ROUTES.gallery} className="hidden shrink-0 text-sm text-muted transition hover:text-fg sm:block">Browse the gallery →</Link>
         </div>
@@ -183,7 +162,7 @@ export default function HomePage() {
       <Container className="mt-20">
         <div className="mb-6">
           <Kicker>Explore the platform</Kicker>
-          <h2 className="mt-1 font-display text-2xl font-bold text-fg sm:text-3xl">Seven knowledge hubs</h2>
+          <h2 className="mt-1 font-display text-2xl font-bold text-fg sm:text-3xl">Explore by subject</h2>
           <p className="mt-2 max-w-2xl text-muted">From physical astronomy and observing to reference, calculators, and the cultural history of the sky.</p>
         </div>
         <SectionGrid items={hubCards} columns={3} />

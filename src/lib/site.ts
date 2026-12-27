@@ -21,7 +21,7 @@ export const SITE = {
   locale: "en_US",
   /** One-line positioning used as the default meta description. */
   description:
-    "A knowledge platform for everything above Earth — astronomy, space, the night sky, celestial events, mythology, and astrology as a clearly separate cultural tradition.",
+    "Explore the night sky with searchable star and galaxy catalogs, constellation charts, telescope images and guided lessons on planets and deep-sky objects.",
   tagline: "Everything Above Earth.",
   /**
    * The full positioning statement. Used on the about page and anywhere the

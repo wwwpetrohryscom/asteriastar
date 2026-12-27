@@ -49,7 +49,10 @@ export default async function StarTypePage({ params }: PageProps<"/stars/type/[s
       <Container className="pt-8"><Breadcrumbs crumbs={crumbs} /></Container>
       <HeroSection compact accent="ember" eyebrow={<span>Stellar type</span>} title={`${label}s`} lead={info} />
       <Container className="mt-8 mb-14">
-        <p className="mb-4 text-sm text-faint">{stars.length} catalogued {label.toLowerCase()}s, brightest first.</p>
+        <p className="mb-4 text-sm text-faint">
+          {stars.length > 250 ? `Showing the brightest 250 of ${stars.length}. ` : `${stars.length} stars, brightest first. `}
+          <a className="underline underline-offset-4" href={`${ROUTES.stars}#type=${encodeURIComponent(label)}`}>Search all {stars.length} in the catalog</a>
+        </p>
         <StarTable stars={stars.slice(0, 250)} />
       </Container>
     </>

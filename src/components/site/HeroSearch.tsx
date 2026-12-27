@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 /**
- * Homepage search. Navigates to the (static) entity index with the query as a
+ * Homepage search. Navigates to the (static) search page with the query as a
  * URL param, which the index reads client-side — no server fetching.
  */
 export function HeroSearch() {
@@ -13,7 +13,7 @@ export function HeroSearch() {
 
   return (
     <form
-      role="search"
+      role="search" action="/search"
       onSubmit={(e) => {
         e.preventDefault();
         const term = q.trim();
@@ -28,14 +28,14 @@ export function HeroSearch() {
         </svg>
       </span>
       <label className="sr-only" htmlFor="hero-search">
-        Search the knowledge graph
+        Search the sky
       </label>
       <input
-        id="hero-search"
+        id="hero-search" name="q"
         type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search the sky..."
+        placeholder="Name or catalog ID…"
         className="min-w-0 flex-1 bg-transparent px-1 py-2 text-fg placeholder:text-faint focus:outline-none focus-visible:outline-none"
       />
       <button

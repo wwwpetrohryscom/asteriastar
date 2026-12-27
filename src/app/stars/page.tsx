@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { CatalogIntro } from "@/components/catalog/CatalogIntro";
 import { Container } from "@/components/ui/Container";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StarTable } from "@/components/stars/StarTable";
 import { engine } from "@/platform/data-engine";
@@ -11,41 +10,28 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, collectionPageSchema, type Crumb } from "@/lib/seo/jsonld";
 import { ROUTES, starCategoryPath, constellationStarsPath, starDiscoveryPath } from "@/lib/routes";
 
-const COUNT = engine.star.count;
-const DESCRIPTION = `An open encyclopedia of ${COUNT.toLocaleString()} real stars — brightest, nearest, by constellation, type, and visibility — built from authoritative catalogues with full provenance.`;
+const DESCRIPTION = "Search stars by name, HIP or HD number. Filter by constellation and stellar type, compare brightness and distance, and explore named star profiles.";
 
-export const metadata: Metadata = buildMetadata({ title: "Star Encyclopedia", description: DESCRIPTION, path: ROUTES.stars });
+export const metadata: Metadata = buildMetadata({ title: "Star Catalog", description: DESCRIPTION, path: ROUTES.stars });
 
 export default function StarsHubPage() {
   const crumbs: Crumb[] = [
     { name: "Home", url: "/" },
+    { name: "Catalogs", url: ROUTES.catalogs },
     { name: "Stars", url: ROUTES.stars },
   ];
   const categories = engine.star.categories();
-  const constellations = engine.star.constellations();
+  const constellations = engine.star.constellations().sort((a,b) => a.def.name.localeCompare(b.def.name, "en"));
   const brightest = engine.star.brightest(12);
 
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(crumbs), collectionPageSchema({ name: "Star Encyclopedia", description: DESCRIPTION, url: ROUTES.stars })]} />
-      <Container className="pt-8">
-        <Breadcrumbs crumbs={crumbs} />
-      </Container>
-      <HeroSection
-        accent="nebula"
-        eyebrow={<span>Star Encyclopedia</span>}
-        title="Every star, a first-class entity"
-        lead={`The open encyclopedia of stars. ${COUNT.toLocaleString()} stars across all 88 constellations — each with real catalogue data, provenance, and knowledge-graph connections.`}
-      >
-        <p className="mt-6 text-sm text-faint">
-          {COUNT.toLocaleString()} stars · {constellations.length} constellations · {categories.length} stellar types · data from the open HYG database (Hipparcos · Yale BSC · Gliese), CC BY-SA 4.0
-        </p>
-      </HeroSection>
-
+      <JsonLd data={[breadcrumbSchema(crumbs), collectionPageSchema({ name: "Star Catalog", description: DESCRIPTION, url: ROUTES.stars })]} />
+      <CatalogIntro kind="stars" crumbs={crumbs} />
       <Container className="mt-10 mb-14 space-y-12">
         <section aria-labelledby="brightest-heading">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 id="brightest-heading" className="font-display text-2xl font-bold">Brightest stars</h2>
+            <h2 id="brightest-heading" className="font-display text-2xl font-bold">Brightest in the HYG selection</h2>
             <Link href={starDiscoveryPath("brightest")} className="text-sm text-muted transition hover:text-fg">See all →</Link>
           </div>
           <div className="mt-4"><StarTable stars={brightest} /></div>
@@ -95,7 +81,7 @@ export default function StarsHubPage() {
         <section className="scientific-card p-5 text-sm text-muted">
           <h2 className="font-display text-base font-semibold text-fg">Data &amp; provenance</h2>
           <p className="mt-1.5">
-            Stars are generated from the open <a href="https://www.astronexus.com/hyg" target="_blank" rel="noopener noreferrer" className="text-nasa underline-offset-4 hover:underline">HYG database</a> (a compilation of the ESA Hipparcos catalogue, the Yale Bright Star Catalogue, and the Gliese Catalogue of Nearby Stars), licensed CC BY-SA 4.0. Every value is real catalogue data; no measurements are invented. See the{" "}
+            The measurement table uses the open <a href="https://www.astronexus.com/hyg" target="_blank" rel="noopener noreferrer" className="text-nasa underline-offset-4 hover:underline">HYG database</a> (a compilation of the ESA Hipparcos catalogue, the Yale Bright Star Catalogue, and the Gliese Catalogue of Nearby Stars), licensed CC BY-SA 4.0. Every value is real catalogue data; no measurements are invented. See the{" "}
             <Link href="/transparency/source-quality" className="text-nasa underline-offset-4 hover:underline">source quality</Link> page.
           </p>
         </section>

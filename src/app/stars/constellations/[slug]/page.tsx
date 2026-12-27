@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: PageProps<"/stars/constellati
   return buildMetadata({
     title: `Stars in ${c.name}`,
     description: `The ${n} catalogued stars in the constellation ${c.name} (${c.genitive}), with real magnitudes, distances, and types.`,
-    // Canonicalize to the full constellation entry (Program W) — this star-table is a sub-view.
-    path: constellationPath(slug),
+    // The full measurement table is unique. The constellation overview features only 12 stars.
+    path: constellationStarsPath(slug),
   });
 }
 

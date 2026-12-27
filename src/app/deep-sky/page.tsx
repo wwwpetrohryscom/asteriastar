@@ -40,6 +40,7 @@ export default function DeepSkyHub() {
         <p className="mt-6 text-sm text-faint">
           {types.map((t) => `${t.count} ${t.plural.toLowerCase()}`).slice(0, 5).join(" · ")} · {messierCount} Messier &amp; {caldwellCount} Caldwell objects · data from OpenNGC (CC BY-SA 4.0)
         </p>
+        <Link href={ROUTES.galaxies} className="mt-4 inline-block underline underline-offset-4">Search the galaxy catalog →</Link>
       </HeroSection>
 
       <Container className="mt-10 mb-14 space-y-12">

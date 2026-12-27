@@ -13,6 +13,7 @@ import { DATASETS } from "@/lib/datasets";
 import { engine } from "@/platform/data-engine";
 import {
   categoryPath,
+  deepSkyPath,
   sectionPath,
   topicPath,
   learnPath,
@@ -292,7 +293,11 @@ export function buildSearchDocs(): SearchDoc[] {
 
   /* graph entities — the bulk of the corpus */
   for (const entity of getAllGraphEntities()) {
-    const href = entityGraphPath(entity);
+    // Route named galaxies and alternate graph IDs to the same observing record.
+    const galaxy = entity.type === "galaxy"
+      ? engine.deepSky.get(entity.id) ?? engine.deepSky.get(entity.id.slice("galaxy:".length))
+      : undefined;
+    const href = galaxy ? deepSkyPath(galaxy.slug) : entityGraphPath(entity);
     docs.push({
       i: `e:${entity.id}`,
       t: entity.name,
@@ -375,7 +380,8 @@ export function buildSearchDocs(): SearchDoc[] {
   /* platform destinations that are pages in their own right */
   for (const [title, url, kind, group, desc] of PLATFORM_PAGES) {
     const a = PLATFORM_PAGE_ALIASES[url];
-    docs.push({ i: `x:${url}`, t: title, u: url, k: kind, g: group, d: desc, p: 90, ...(a ? { a } : {}) });
+    const priority = kind === "Catalog" ? 100 : 90;
+    docs.push({ i: `x:${url}`, t: title, u: url, k: kind, g: group, d: desc, p: priority, ...(a ? { a } : {}) });
   }
 
   return disambiguate(dedupeByUrl(docs));
@@ -482,7 +488,9 @@ const PLATFORM_PAGES: [string, string, string, SearchGroupId, string][] = [
   // reachable from the header on every page, and indexing the search page
   // inside search itself is circular.
   ["Solar System", ROUTES.solarSystem, "Encyclopedia", "solar-system", "Every planet, moon, and small body with measured data."],
-  ["Stars", ROUTES.stars, "Encyclopedia", "stars-exoplanets", "Catalogued stars with measured parameters and provenance."],
+  ["Catalogs", ROUTES.catalogs, "Catalog", "reference", "Browse astronomy by object or subject."],
+  ["Galaxies", ROUTES.galaxies, "Catalog", "deep-sky", "Find galaxies by name, shape, constellation or catalog number."],
+  ["Stars", ROUTES.stars, "Catalog", "stars-exoplanets", "Catalogued stars with measured parameters and provenance."],
   ["Deep sky", ROUTES.deepSky, "Encyclopedia", "deep-sky", "Messier, NGC, IC and Caldwell objects with catalogue data."],
   ["Exoplanets", ROUTES.exoplanets, "Encyclopedia", "stars-exoplanets", "Archive-sourced planets and their host stars."],
   ["Space exploration", ROUTES.exploration, "Encyclopedia", "missions", "Missions, programmes, and agencies as catalogued entities."],

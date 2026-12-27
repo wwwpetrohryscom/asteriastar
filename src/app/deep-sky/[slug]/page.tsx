@@ -1,3 +1,4 @@
+import { EntityImagery } from "@/components/media/EntityImagery";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -18,7 +19,7 @@ import { engine } from "@/platform/data-engine";
 import { QUALITY_DIMENSION_LABELS, type QualityDimension, QUALITY_BAND_LABELS } from "@/platform";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, type Crumb } from "@/lib/seo/jsonld";
-import { absoluteUrl, ROUTES, deepSkyPath, constellationStarsPath } from "@/lib/routes";
+import { absoluteUrl, ROUTES, deepSkyPath, constellationPath } from "@/lib/routes";
 
 export const dynamicParams = false;
 
@@ -58,8 +59,8 @@ export default async function DeepSkyPage({ params }: PageProps<"/deep-sky/[slug
 
   const crumbs: Crumb[] = [
     { name: "Home", url: "/" },
-    { name: "Deep Sky", url: ROUTES.deepSky },
-    ...(d.constellation ? [{ name: d.constellation.name, url: constellationStarsPath(d.constellation.slug) }] : []),
+    r.type === "galaxy" ? { name: "Galaxies", url: ROUTES.galaxies } : { name: "Deep Sky", url: ROUTES.deepSky },
+    ...(d.constellation ? [{ name: d.constellation.name, url: constellationPath(d.constellation.slug) }] : []),
     { name: r.name, url },
   ];
 
@@ -122,6 +123,8 @@ export default async function DeepSkyPage({ params }: PageProps<"/deep-sky/[slug
               <p className="mt-3 leading-relaxed text-muted">{overview}</p>
             </section>
 
+            <EntityImagery entityId={r.id} heading={r.name + " in images"} />
+
             {/* Observation guide */}
             {(d.difficultyLabel || r.apparentMagnitude != null) && (
               <section aria-labelledby="observe">
@@ -141,7 +144,7 @@ export default async function DeepSkyPage({ params }: PageProps<"/deep-sky/[slug
               <h2 id="location" className="font-display text-2xl font-bold">Location in the sky</h2>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {d.constellation && (
-                  <Link href={constellationStarsPath(d.constellation.slug)} className="scientific-card p-3 transition hover:border-white/25">
+                  <Link href={constellationPath(d.constellation.slug)} className="scientific-card p-3 transition hover:border-white/25">
                     <div className="text-xs text-faint">Constellation</div>
                     <div className="font-medium text-fg">{d.constellation.name}</div>
                   </Link>
