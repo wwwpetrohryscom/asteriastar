@@ -4,9 +4,18 @@ import { zodiacSigns, type ZodiacSign } from "@/lib/zodiac";
 import { SignSymbol } from "./SignSymbol";
 
 const link = "inline-flex min-h-11 items-center text-sm text-faint underline-offset-4 hover:text-white hover:underline";
-const panel = (featured: boolean) => featured
-  ? "border-amber-300/60 bg-radial-[at_25%_30%] from-amber-400/15 to-amber-950/15 text-amber-200"
-  : "border-white/15 bg-radial-[at_25%_30%] from-slate-400/10 to-slate-950/20 text-silver";
+const panel = "border-white/15 bg-radial-[at_25%_30%] from-slate-400/10 to-slate-950/20 text-silver";
+
+function FeaturedStar() {
+  return (
+    <span className="ml-1.5 inline-flex align-middle text-nasa">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="12,1 15.2,8.2 23,9 17.2,14.4 18.8,22 12,18.1 5.2,22 6.8,14.4 1,9 8.8,8.2" />
+      </svg>
+      <span className="sr-only"> Featured sign</span>
+    </span>
+  );
+}
 
 export function ZodiacDirectory({ hub = false }: { hub?: boolean }) {
   return (
@@ -22,11 +31,10 @@ export function ZodiacDirectory({ hub = false }: { hub?: boolean }) {
         {zodiacSigns().map(({ entry, featured, dates }) => (
           <li key={entry.slug}>
             <Link href={entry.path} prefetch={false}
-              className={`relative flex h-full flex-col items-center justify-center gap-2 rounded-xl border px-2 py-4 transition hover:border-white/60 sm:py-5 xl:flex-row xl:justify-start xl:gap-4 xl:px-5 ${panel(featured)}`}>
-              {featured && <span className="absolute top-2 right-3 text-amber-300"><span aria-hidden>✦</span><span className="sr-only">Featured sign </span></span>}
+              className={`flex h-full flex-col items-center justify-center gap-2 rounded-xl border px-2 py-4 transition hover:border-white/60 sm:py-5 xl:flex-row xl:justify-start xl:gap-4 xl:px-5 ${panel}`}>
               <SignSymbol slug={entry.slug} />
               <span className="text-center xl:text-left">
-                <span className="block font-display text-lg font-bold">{entry.title}</span>
+                <span className="block font-display text-lg font-bold">{entry.title}{featured && <FeaturedStar />}</span>
                 <span className="mt-1 block text-xs text-faint sm:text-sm">{dates}</span>
               </span>
             </Link>
@@ -44,12 +52,12 @@ export function SignGuide({ sign, previous, next }: {
 }) {
   const { entry, sky, featured, dates } = sign;
   return (
-    <nav aria-label="Explore the zodiac" className={`mb-6 rounded-xl border px-4 sm:px-6 ${panel(featured)}`}>
+    <nav aria-label="Explore the zodiac" className={`mb-6 rounded-xl border px-4 sm:px-6 ${panel}`}>
       <div className="flex flex-wrap items-center gap-x-6 py-3">
         <div className="flex items-center gap-3">
           <SignSymbol slug={entry.slug} />
           <div>
-            <p className="font-display text-lg font-semibold">{entry.title}{featured && <span aria-hidden> ✦</span>}</p>
+            <p className="font-display text-lg font-semibold">{entry.title}{featured && <FeaturedStar />}</p>
             <p className="text-sm text-faint">Around {dates}</p>
           </div>
         </div>
