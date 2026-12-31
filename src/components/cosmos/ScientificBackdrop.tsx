@@ -53,7 +53,7 @@ function FaintConstellation() {
 
 export function ScientificBackdrop() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
+    <div aria-hidden className="sky-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"

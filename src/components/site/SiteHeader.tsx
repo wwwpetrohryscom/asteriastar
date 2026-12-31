@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { Logo } from "@/components/site/Logo";
 import { MobileNav } from "@/components/site/MobileNav";
 import { PlatformNav } from "@/components/site/PlatformNav";
@@ -20,12 +21,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky z-50 border-b border-silver/12 bg-bg/82 backdrop-blur-xl [top:var(--ecosystem-bar-height)]">
-      <div className="mx-auto flex h-[var(--site-header-height)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[var(--site-header-height)] max-w-7xl items-center justify-between gap-1 px-2 min-[360px]:px-4 sm:gap-3 sm:px-8">
         <Logo />
 
         <PlatformNav groups={groups} />
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center sm:gap-1">
+          <ThemeToggle />
           <GlobalSearch />
           <MobileNav groups={groups} />
         </div>

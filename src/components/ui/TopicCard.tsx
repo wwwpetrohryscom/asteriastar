@@ -58,7 +58,7 @@ export function TopicCard({
           />
           <div className="absolute inset-0 bg-black/28" />
           {eyebrow && (
-            <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
+            <span className="absolute left-3 top-3 rounded-full border border-white/20 on-photo bg-black/50 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
               {eyebrow}
             </span>
           )}

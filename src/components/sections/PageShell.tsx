@@ -21,12 +21,12 @@ export function PageShell({
   );
 
   if (as === "section") {
-    return <section className={`bg-black py-14 sm:py-20 ${className}`}>{body}</section>;
+    return <section className={`bg-bg py-14 sm:py-20 ${className}`}>{body}</section>;
   }
 
   if (as === "div") {
-    return <div className={`bg-black py-14 sm:py-20 ${className}`}>{body}</div>;
+    return <div className={`bg-bg py-14 sm:py-20 ${className}`}>{body}</div>;
   }
 
-  return <main className={`bg-black py-14 sm:py-20 ${className}`}>{body}</main>;
+  return <main className={`bg-bg py-14 sm:py-20 ${className}`}>{body}</main>;
 }

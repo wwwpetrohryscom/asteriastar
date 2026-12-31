@@ -25,7 +25,7 @@ export function GalleryCard({ img }: { img: GalleryImage }) {
           className="object-cover transition duration-700 group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-black/26" />
-        <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
+        <span className="absolute left-3 top-3 rounded-full border border-white/20 on-photo bg-black/50 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
           {img.object}
         </span>
       </div>

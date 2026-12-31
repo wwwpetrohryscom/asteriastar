@@ -5,9 +5,9 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-nasa-red text-white shadow-[0_14px_42px_rgba(225,6,0,0.28)] hover:bg-nasa",
+    "bg-nasa-red text-[#fff] shadow-[0_14px_42px_rgba(225,6,0,0.28)] hover:bg-nasa",
   secondary:
-    "border border-white/20 bg-surface/90 text-fg hover:border-nasa/70 hover:bg-black",
+    "border border-white/20 bg-surface/90 text-fg hover:border-nasa/70 hover:bg-bg",
   ghost: "text-muted underline decoration-nasa/60 underline-offset-4 hover:text-nasa",
 };
 

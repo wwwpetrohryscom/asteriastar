@@ -28,9 +28,9 @@ export function CatalogIntro({ kind, crumbs }: { kind: Catalog; crumbs: Crumb[] 
   ];
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-black">
+      <div className="catalog-intro relative isolate overflow-hidden bg-bg">
         {image?.url && (
-          <div className="absolute inset-y-0 right-0 -z-10 w-full opacity-50 sm:w-[58%] sm:opacity-100">
+          <div className="catalog-image absolute inset-y-0 right-0 -z-10 w-full opacity-50 sm:w-[58%] sm:opacity-100">
             <Image src={image.url} alt={image.alt} fill preload sizes="(min-width:640px) 58vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-linear-to-r from-black via-black/20 to-transparent" />
             <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent" />
@@ -46,7 +46,7 @@ export function CatalogIntro({ kind, crumbs }: { kind: Catalog; crumbs: Crumb[] 
           <nav aria-label="Related catalogs" className="mt-4 flex flex-wrap gap-x-5 text-sm font-medium">
             {links.map(([label,href]) => <Link key={href} href={href} className="py-2 underline decoration-white/40 underline-offset-4 hover:decoration-white">{label}</Link>)}
           </nav>
-          {image && <p className="mt-2 text-xs text-faint sm:absolute sm:right-8 sm:bottom-5">{stars ? "Trumpler 14" : "Sombrero Galaxy"} · {image.credit}</p>}
+          {image && <p className="catalog-credit mt-2 text-xs text-faint sm:absolute sm:right-8 sm:bottom-5">{stars ? "Trumpler 14" : "Sombrero Galaxy"} · {image.credit}</p>}
         </Container>
       </div>
       <Container>

@@ -38,7 +38,7 @@ export function RelatedImages({
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {items.map(({ id, h }) => (
           <li key={id}>
-            <Link href={entityHref(id)} className="group block overflow-hidden rounded-lg border border-white/10 bg-black">
+            <Link href={entityHref(id)} className="on-photo group block overflow-hidden rounded-lg border border-white/10 bg-black">
               <div className="relative aspect-[4/3] w-full">
                 <Image
                   src={h.url!}

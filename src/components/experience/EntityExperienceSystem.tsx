@@ -205,7 +205,7 @@ function StoryRail({
   ];
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-[#02050b]/70 p-5 shadow-2xl shadow-black/25 sm:p-7">
+    <section className="rounded-[2rem] border border-white/10 bg-bg-elevated/70 p-5 shadow-2xl shadow-black/25 sm:p-7">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-nasa">
@@ -305,7 +305,7 @@ function RelatedEditorial({ entity }: { entity: RuntimeEntity }) {
   if (related.length === 0) return null;
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-[#02050b]/58 p-5 sm:p-7">
+    <section className="rounded-[2rem] border border-white/10 bg-bg-elevated/58 p-5 sm:p-7">
       <div className="flex items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-full border border-nasa/25 bg-nasa/[0.07] text-nasa">
           <ScientificIcon name="source" className="size-5" />

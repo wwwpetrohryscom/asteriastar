@@ -35,7 +35,7 @@ export function EditorialHero({
   const shownFacts = (facts ?? []).filter((f) => f.value !== undefined && f.value !== null && f.value !== "").slice(0, 8);
 
   return (
-    <section className={`relative isolate overflow-hidden ${hasImage ? "min-h-[70svh] sm:min-h-[82svh]" : ""}`}>
+    <section className={`relative isolate overflow-hidden ${hasImage ? "on-photo min-h-[70svh] sm:min-h-[82svh]" : ""}`}>
       {hasImage && (
         <div aria-hidden className="absolute inset-0 -z-10">
           <Image

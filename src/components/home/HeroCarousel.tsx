@@ -53,7 +53,7 @@ export function HeroCarousel({ slides, intervalMs = 6500 }: { slides: HeroSlide[
 
       <Link
         href={active.href}
-        className="pointer-events-auto absolute bottom-6 right-5 hidden max-w-[16rem] rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-right backdrop-blur-md transition hover:border-nasa/70 sm:block"
+        className="pointer-events-auto absolute bottom-6 right-5 hidden max-w-[16rem] rounded-lg border border-white/15 on-photo bg-black/50 px-3 py-2 text-right backdrop-blur-md transition hover:border-nasa/70 sm:block"
       >
         <p className="text-xs font-medium text-white">{active.object}</p>
         <p className="text-[10px] leading-snug text-white/60">{active.credit}</p>

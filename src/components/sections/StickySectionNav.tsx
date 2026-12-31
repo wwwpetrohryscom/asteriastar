@@ -19,7 +19,7 @@ export function StickySectionNav({
   return (
     <nav
       aria-label={label}
-      className={`sticky top-20 z-20 border-y border-white/10 bg-black/90 backdrop-blur-md ${className}`}
+      className={`sticky top-20 z-20 border-y border-white/10 bg-bg/90 backdrop-blur-md ${className}`}
     >
       <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-2 sm:px-8">
         {items.map((item) => (

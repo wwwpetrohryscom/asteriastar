@@ -32,7 +32,8 @@ export function HeroSection({
     <section
       style={accentVars(accent)}
       className={[
-        "relative isolate overflow-hidden border-b border-white/10 bg-black",
+        "relative isolate overflow-hidden border-b border-white/10 bg-bg",
+        backdrop ? "on-photo" : "section-intro",
         backdrop && !compact ? "flex min-h-[560px] flex-col justify-end sm:min-h-[680px]" : "",
         compact ? "pt-14 pb-8 sm:pt-16 sm:pb-10" : "pt-24 pb-16 sm:pt-32 sm:pb-20",
       ].join(" ")}

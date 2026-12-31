@@ -37,9 +37,9 @@ export function SiteFooter() {
   const bg = getImageAsset("webb-first-deep-field");
 
   return (
-    <footer className="site-footer relative mt-28 min-h-[1560px] border-t border-white/10 bg-black sm:min-h-[1040px] lg:min-h-[760px]">
+    <footer className="site-footer relative mt-28 min-h-[1560px] border-t border-white/10 bg-bg sm:min-h-[1040px] lg:min-h-[760px]">
       {/* Mission band */}
-      <div className="relative isolate min-h-[520px] overflow-hidden sm:min-h-[560px]">
+      <div className="on-photo relative isolate min-h-[520px] overflow-hidden sm:min-h-[560px]">
         {bg?.url && (
           <div aria-hidden className="absolute inset-0 -z-10">
             <Image
