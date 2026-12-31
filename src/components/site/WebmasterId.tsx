@@ -13,7 +13,10 @@ export const WEBMASTERID = {
 } as const;
 
 /**
- * Loads the official WebmasterID tracker.
+ * WebmasterID serves the script with Access-Control-Allow-Origin: *.
+ * Use anonymous CORS for both the Next.js preload and the script, so the
+ * browser can validate the response without sending third-party cookies.
+ * The vendor's consent UI still controls whether analytics starts.
  *
  * The `@webmasterid/sdk-next` SDK is not used: this is a static-first (SSG)
  * app, and adding an unpinned third-party runtime dependency to the root layout
@@ -29,6 +32,7 @@ export function WebmasterId() {
       id="webmasterid-tracker"
       src={WEBMASTERID.src}
       strategy="afterInteractive"
+      crossOrigin="anonymous"
       data-wmid={WEBMASTERID.siteId}
       data-endpoint={WEBMASTERID.endpoint}
     />
