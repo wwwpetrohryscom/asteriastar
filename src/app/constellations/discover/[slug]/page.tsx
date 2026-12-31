@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { Container } from "@/components/ui/Container";
@@ -42,6 +43,12 @@ export default async function ConstellationDiscoverPage({ params }: PageProps<"/
       <Container className="pt-8"><Breadcrumbs crumbs={crumbs} /></Container>
       <HeroSection compact accent="nebula" eyebrow={<span>Constellations · {records.length}</span>} title={d.title} lead={d.description} />
       <Container className="mt-8 mb-14">
+        {slug === "zodiac" && (
+          <nav aria-label="Related guides" className="mb-5 flex flex-wrap gap-x-6 text-sm">
+            <Link href={ROUTES.zodiacSigns} className="py-3 hover:underline">Zodiac signs and dates →</Link>
+            <Link href={constellationDiscoveryPath("all-constellations")} className="py-3 hover:underline">All 88 constellations →</Link>
+          </nav>
+        )}
         {records.length === 0 ? (
           <p className="scientific-card p-6 text-sm text-muted">No constellations match this view yet — values that are not reliably known are left blank, so some filters are intentionally empty.</p>
         ) : d.view === "table" ? (

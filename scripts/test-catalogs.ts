@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import sitemap from "../src/app/sitemap";
 import { catalogRows } from "../src/components/catalog/records";
 import { defaults, filterRows } from "../src/components/catalog/filter";
+import { zodiacSigns } from "@/lib/zodiac";
 import { engine } from "@/platform/data-engine";
-import { ROUTES, constellationStarsPath, deepSkyPath } from "@/lib/routes";
+import { ROUTES, constellationPath, constellationStarsPath, deepSkyPath } from "@/lib/routes";
 
 const pages = sitemap();
 const paths = new Set(pages.map(page => new URL(page.url).pathname));
@@ -11,6 +12,17 @@ assert.equal(paths.size, pages.length, "Duplicate sitemap URLs");
 assert(pages.every(p => !/[?#]/.test(p.url)));
 assert(!paths.has(ROUTES.search));
 assert(paths.has(ROUTES.catalogs));
+const signs = zodiacSigns();
+assert.equal(signs.length, 12);
+assert.deepEqual(signs.filter(s => s.featured).map(s => s.entry.slug), ["aries"]);
+assert.deepEqual(new Set(signs.map(s => s.sky.slug)), new Set(engine.constellations.zodiac().map(c => c.slug)));
+assert(paths.has(ROUTES.zodiacSigns));
+for (const { entry, sky, dates } of signs) {
+  assert(dates?.includes("–"), entry.title);
+  assert(paths.has(entry.path), entry.path);
+  assert(paths.has(constellationPath(sky.slug)), sky.name);
+  assert(paths.has(constellationStarsPath(sky.slug)), sky.name);
+}
 const stars = catalogRows("stars");
 const galaxies = catalogRows("galaxies");
 for (const rows of [stars, galaxies]) {

@@ -54,7 +54,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} h-full antialiased`}>
       <body className="cosmos flex min-h-full flex-col">
         <JsonLd data={[websiteSchema(), organizationSchema()]} />
         {/* Premium deep-space black with barely-visible scientific decoration.

@@ -60,7 +60,7 @@ export function EntityDataPanel({ resolved }: { resolved: ResolvedEntity }) {
           <a href="/data/graph.jsonld" className="text-nasa underline-offset-4 hover:underline">graph.jsonld</a>
         </p>
         <p className="mt-1.5 text-xs text-faint">
-          Planned API: <code>GET /api/v0/entities/{resolved.id}</code>
+          Planned API: <code className="wrap-anywhere">GET /api/v0/entities/{resolved.id}</code>
         </p>
       </div>
     </section>

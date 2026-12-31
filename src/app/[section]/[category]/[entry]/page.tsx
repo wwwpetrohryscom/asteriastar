@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SignGuide } from "@/components/zodiac/Zodiac";
+import { zodiacSigns } from "@/lib/zodiac";
 import { EntryHeader } from "@/components/entry/EntryHeader";
 import { EntryBody } from "@/components/entry/EntryBody";
 import { EntryFacts } from "@/components/entry/EntryFacts";
@@ -97,8 +99,11 @@ export default async function EntryPage({
   // Previous / next within the category.
   const siblings = getEntriesByCategory(sectionSlug, categorySlug);
   const index = siblings.findIndex((e) => e.slug === entry.slug);
-  const previous = index > 0 ? siblings[index - 1] : undefined;
-  const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined;
+  const sign = sectionSlug === "astrology" && categorySlug === "zodiac-signs"
+    ? zodiacSigns().find((item) => item.entry.slug === entrySlug)
+    : undefined;
+  const previous = index > 0 ? siblings[index - 1] : sign ? siblings.at(-1) : undefined;
+  const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : sign ? siblings[0] : undefined;
 
   const related = getRelatedEntries(entry);
   const graphEntity = getEntityForEntry(entry);
@@ -134,10 +139,11 @@ export default async function EntryPage({
       )}
 
       <Container className="mt-8">
-        <div className="grid gap-12 lg:grid-cols-3">
+        {sign && previous && next && <SignGuide sign={sign} previous={previous.path} next={next.path} />}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="space-y-10 lg:col-span-2">
             <EntryDisclaimer entry={entry} />
-            {graphEntity ? (
+            {sign ? null : graphEntity ? (
               <EntityImagery entityId={graphEntity.id} heading="Gallery" skip={heroImage ? 1 : 0} />
             ) : (
               section.slug === "astronomy" && <EntryGallery name={entry.title} entryPath={entry.path} />

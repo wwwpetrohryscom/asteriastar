@@ -16,7 +16,8 @@ import { RELATION_LABELS, INVERSE_RELATION_LABELS } from "@/knowledge-graph/sche
 import { entityGraphPath } from "@/knowledge-graph";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, type Crumb } from "@/lib/seo/jsonld";
-import { absoluteUrl, ROUTES, constellationPath, constellationFamilyPath, constellationSeasonPath, starPath, deepSkyPath, meteorShowerPath, skyPath } from "@/lib/routes";
+import { zodiacSigns } from "@/lib/zodiac";
+import { absoluteUrl, ROUTES, constellationStarsPath, constellationDiscoveryPath, constellationPath, constellationFamilyPath, constellationSeasonPath, starPath, deepSkyPath, meteorShowerPath, skyPath } from "@/lib/routes";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -61,6 +62,7 @@ export default async function ConstellationPage({ params }: PageProps<"/constell
   push("Zodiac", c.zodiac ? "Yes" : undefined);
   push("Ancient (Ptolemy)", c.ptolemaic ? "Yes" : undefined);
 
+  const sign = c.zodiac ? zodiacSigns().find((item) => item.sky.slug === slug) : undefined;
   const topStars = d.stars.slice(0, 12);
   const science = d.connections.science;
   const jsonLd = {
@@ -91,7 +93,18 @@ export default async function ConstellationPage({ params }: PageProps<"/constell
         </div>
       </HeroSection>
 
-      <Container className="mt-6"><EntityImagery entityId={c.id} /></Container>
+      <Container className="mt-6">
+        <nav aria-label="Explore this constellation" className="mb-4 flex flex-wrap gap-x-6 text-sm text-faint">
+          <Link className="py-3 hover:underline" href={constellationStarsPath(slug)}>Stars in {c.name} →</Link>
+          {sign && (
+            <>
+              <Link className="py-3 hover:underline" href={constellationDiscoveryPath("zodiac")}>Zodiac constellations →</Link>
+              <Link className="py-3 hover:underline" href={sign.entry.path}>{sign.entry.title} in astrology →</Link>
+            </>
+          )}
+        </nav>
+        <EntityImagery entityId={c.id} />
+      </Container>
 
       <Container className="mt-8 mb-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
@@ -254,7 +267,7 @@ export default async function ConstellationPage({ params }: PageProps<"/constell
             <section className="scientific-card p-5 text-sm">
               <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-faint">All catalogued stars</h2>
               <p className="mt-2 text-muted">Browse every catalogued star in {c.name}.</p>
-              <Link href={`/stars/constellations/${slug}`} className="mt-2 inline-block text-nasa hover:underline">Star list →</Link>
+              <Link href={constellationStarsPath(slug)} className="mt-2 inline-block text-nasa hover:underline">Star list →</Link>
             </section>
           </aside>
         </div>
