@@ -24,7 +24,7 @@ export const ACCENTS: Record<AccentToken, { from: string; to: string; solid: str
 export function accentVars(accent: AccentToken): CSSProperties {
   const a = ACCENTS[accent];
   return {
-    ["--accent" as string]: a.solid,
+    ["--accent" as string]: `var(--theme-accent, ${a.solid})`,
     ["--accent-from" as string]: a.from,
     ["--accent-to" as string]: a.to,
   };

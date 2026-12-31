@@ -35,7 +35,7 @@ export function EcosystemBar() {
   return (
     <nav
       aria-label="HELPERG Ecosystem"
-      className="sticky top-0 z-[60] h-[var(--ecosystem-bar-height)] border-b border-silver/12 bg-[#050505] pt-[env(safe-area-inset-top)]"
+      className="sticky top-0 z-[60] h-[var(--ecosystem-bar-height)] border-b border-silver/12 bg-[var(--ecosystem-bg)] pt-[env(safe-area-inset-top)]"
     >
       <div className="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-8">
         {/* The hub itself, and the one strong accent in the row. */}

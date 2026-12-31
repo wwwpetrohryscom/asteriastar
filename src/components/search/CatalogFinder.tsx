@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { defaults, filterRows, pageSize, type Catalog, type RecordRow } from "@/components/catalog/filter";
 
-const field = "h-12 w-full min-w-0 rounded-lg border border-white/20 bg-[#0c1016] px-3 text-sm text-white hover:border-white/40";
+const field = "h-12 w-full min-w-0 rounded-lg border border-white/20 bg-[var(--field-bg)] px-3 text-sm text-white hover:border-white/40";
 
 export function CatalogFinder({ kind, initial, total }: { kind: Catalog; initial: RecordRow[]; total: number }) {
   const [rows, setRows] = useState(initial);

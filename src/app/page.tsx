@@ -81,9 +81,9 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-white/10 bg-black">
+      <section className="sky-intro relative isolate overflow-hidden border-b border-white/10 bg-bg">
         {hero && (
-          <div className="absolute inset-y-0 right-0 -z-10 w-full sm:w-[78%] lg:w-[67%]">
+          <div className="sky-image absolute inset-y-0 right-0 -z-10 w-full sm:w-[78%] lg:w-[67%]">
             <Image src={hero.url} alt={hero.alt} fill preload sizes="(min-width:1024px) 67vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-linear-to-r from-black via-black/10 to-transparent" />
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/55 to-transparent sm:via-transparent" />
@@ -92,7 +92,7 @@ export default function HomePage() {
         <Container className="relative pt-24 pb-16 sm:py-20 lg:py-24">
           <Kicker>Interactive sky atlas</Kicker>
           <h1 className="mt-4 max-w-2xl text-[clamp(3.2rem,6.6vw,6.25rem)] leading-[0.98] font-bold tracking-[-0.045em]">
-            Explore the<br />night sky
+            Explore the<br /><span>night sky</span>
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
             Find a star, trace a constellation or see how a distant galaxy looks through a telescope.
@@ -108,7 +108,7 @@ export default function HomePage() {
               <Link key={href} href={href} className="py-1 underline decoration-white/40 underline-offset-4 hover:decoration-white">{label}</Link>
             ))}
           </div>
-          {hero && <Link href={deepSkyPath("messier-31")} className="absolute right-5 bottom-4 text-xs text-faint hover:underline sm:right-8 sm:bottom-7 sm:text-right">
+          {hero && <Link href={deepSkyPath("messier-31")} className="sky-credit absolute right-5 bottom-4 text-xs text-faint hover:underline sm:right-8 sm:bottom-7 sm:text-right">
             M31 · Andromeda Galaxy ↗
             <span className="mt-1 hidden text-[11px] text-white/65 sm:block">{hero.credit}</span>
           </Link>}
@@ -116,7 +116,7 @@ export default function HomePage() {
       </section>
       <Container className="mt-9">
         <div className="mb-5 flex items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold sm:text-3xl">Browse catalogs</h2>
+          <h2 className="text-xl font-bold min-[360px]:text-2xl sm:text-3xl">Browse catalogs</h2>
           <Link href={ROUTES.catalogs} className="shrink-0 py-2 text-sm text-faint hover:underline">All catalogs →</Link>
         </div>
         <CatalogCards />
@@ -145,7 +145,7 @@ export default function HomePage() {
                 <div className="relative aspect-[16/11] overflow-hidden bg-black">
                   <Image src={img.url} alt={img.alt} fill sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw" placeholder={img.blurDataURL ? "blur" : "empty"} blurDataURL={img.blurDataURL} className="object-cover transition duration-700 group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full border border-nasa-red/50 bg-black/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">{f.cat}</span>
+                  <span className="absolute left-3 top-3 rounded-full border border-nasa-red/50 on-photo bg-black/55 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">{f.cat}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-lg font-semibold text-fg">{img.title}</h3>

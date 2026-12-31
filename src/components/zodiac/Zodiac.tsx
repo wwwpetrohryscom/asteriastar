@@ -4,7 +4,7 @@ import { zodiacSigns, type ZodiacSign } from "@/lib/zodiac";
 import { SignSymbol } from "./SignSymbol";
 
 const link = "inline-flex min-h-11 items-center text-sm text-faint underline-offset-4 hover:text-white hover:underline";
-const panel = "border-white/15 bg-radial-[at_25%_30%] from-slate-400/10 to-slate-950/20 text-silver";
+const panel = "sign-panel border-white/15 bg-radial-[at_25%_30%] from-slate-400/10 to-slate-950/20 text-silver";
 
 function FeaturedStar() {
   return (

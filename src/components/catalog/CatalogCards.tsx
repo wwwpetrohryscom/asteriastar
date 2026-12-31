@@ -14,7 +14,7 @@ export function CatalogCards({ eager = false }: { eager?: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {cards.map(({title, href, image, hint}) => (
-        <Link key={href} href={href} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl border border-white/15 bg-black p-4 hover:border-white/50 sm:aspect-[5/4] sm:p-5">
+        <Link key={href} href={href} className="on-photo group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl border border-white/15 bg-black p-4 hover:border-white/50 sm:aspect-[5/4] sm:p-5">
           {image?.url && (
             <Image src={image.url} alt={image.alt} title={image.credit} loading={eager ? "eager" : "lazy"} fill sizes="(min-width:1024px) 25vw, 50vw"
               className="absolute -z-20 object-cover transition duration-500 motion-safe:group-hover:scale-105"/>

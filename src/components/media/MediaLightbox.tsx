@@ -76,7 +76,7 @@ export function MediaLightbox({ items, heroSizes = "(min-width: 1024px) 66vw, 10
 
   return (
     <div>
-      <figure className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black">
+      <figure className="group relative overflow-hidden rounded-2xl border border-white/10 bg-bg">
         <button type="button" onClick={() => setOpen(0)} aria-label={`Enlarge image: ${hero.title}`} className="block w-full cursor-zoom-in">
           <div className="relative aspect-video w-full">
             <Image
@@ -104,7 +104,7 @@ export function MediaLightbox({ items, heroSizes = "(min-width: 1024px) 66vw, 10
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {rest.map((item, i) => (
             <li key={item.url}>
-              <button type="button" onClick={() => setOpen(i + 1)} aria-label={`Enlarge image: ${item.title}`} className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black">
+              <button type="button" onClick={() => setOpen(i + 1)} aria-label={`Enlarge image: ${item.title}`} className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-bg">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={item.url}
@@ -136,7 +136,7 @@ export function MediaLightbox({ items, heroSizes = "(min-width: 1024px) 66vw, 10
             if (Math.abs(dx) > 55) step(dx < 0 ? 1 : -1);
             touchX.current = null;
           }}
-          className="fixed inset-0 z-[200] flex flex-col bg-black/95 backdrop-blur-sm"
+          className="on-photo fixed inset-0 z-[200] flex flex-col bg-black/95 backdrop-blur-sm"
         >
           <div className="flex items-center justify-end gap-2 p-3 sm:p-4" onClick={(e) => e.stopPropagation()}>
             {active.originalUrl && (

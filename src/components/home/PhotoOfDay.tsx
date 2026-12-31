@@ -60,7 +60,7 @@ export function PhotoOfDay() {
         <p className="mt-3 leading-relaxed text-muted">{h.alt}</p>
         <p className="mt-4 text-xs text-faint">{h.credit} · {IMAGE_LICENSE_LABELS[h.license]}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={href} className="inline-flex items-center justify-center rounded-lg bg-nasa-red px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110">
+          <Link href={href} className="inline-flex items-center justify-center rounded-lg bg-nasa-red px-5 py-2.5 text-sm font-semibold text-[#fff] transition hover:brightness-110">
             View the object
           </Link>
           <Link href="/gallery" className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-fg transition hover:border-nasa/50">

@@ -46,15 +46,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#02050B",
-  colorScheme: "dark",
+  themeColor: "#ce1326",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+      <head>
+        {/* Apply the saved choice before paint, including on static exports. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("asteriastar.theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}` }} />
+      </head>
       <body className="cosmos flex min-h-full flex-col">
         <JsonLd data={[websiteSchema(), organizationSchema()]} />
         {/* Premium deep-space black with barely-visible scientific decoration.
