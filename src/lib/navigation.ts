@@ -70,6 +70,7 @@ export function getNavGroups(): NavGroup[] {
             { name: "Deep sky", href: ROUTES.deepSky },
             { name: "Solar System", href: ROUTES.solarSystem },
             { name: "Constellations", href: ROUTES.constellations },
+            { name: "Zodiac signs", href: ROUTES.zodiacSigns },
             { name: "Sky atlas", href: ROUTES.skyAtlas },
             { name: "Tonight", href: "/live/tonight" },
             { name: "Compare", href: ROUTES.compare },

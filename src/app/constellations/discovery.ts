@@ -25,7 +25,7 @@ const MILKY_WAY = ["cassiopeia", "perseus", "auriga", "monoceros", "puppis", "ve
 
 export const CONSTELLATION_DISCOVERIES: ConstellationDiscovery[] = [
   { slug: "all-constellations", title: "All 88 Constellations", description: "Every constellation recognised by the International Astronomical Union.", view: "table", get: () => e.all() },
-  { slug: "zodiac", title: "The Zodiac", description: "The twelve constellations of the ecliptic, through which the Sun, Moon, and planets appear to travel.", view: "cards", get: () => e.zodiac() },
+  { slug: "zodiac", title: "The Zodiac", description: "Explore the twelve traditional zodiac constellations. The Sun also crosses Ophiuchus, a thirteenth constellation along the ecliptic.", view: "cards", get: () => e.zodiac() },
   { slug: "northern-hemisphere", title: "Northern Constellations", description: "Constellations centred in the northern celestial hemisphere.", view: "table", get: () => e.byHemisphere("northern") },
   { slug: "southern-hemisphere", title: "Southern Constellations", description: "Constellations centred in the southern celestial hemisphere.", view: "table", get: () => e.byHemisphere("southern") },
   { slug: "largest-constellations", title: "Largest Constellations", description: "The constellations covering the greatest area of sky, led by Hydra.", view: "table", get: () => e.largest(20) },

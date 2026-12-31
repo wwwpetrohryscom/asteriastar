@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DisclaimerBox } from "@/components/ui/DisclaimerBox";
 import { SourceList } from "@/components/ui/SourceList";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { ZodiacDirectory } from "@/components/zodiac/Zodiac";
 import { SectionGrid } from "@/components/sections/SectionGrid";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,7 +25,7 @@ import {
   type Crumb,
   type FaqItem,
 } from "@/lib/seo/jsonld";
-import { categoryPath, sectionPath } from "@/lib/routes";
+import { categoryPath, sectionPath, ROUTES } from "@/lib/routes";
 
 export const dynamicParams = false;
 
@@ -114,6 +115,12 @@ export default async function CategoryPage({
         lead={category.summary}
       />
 
+      {url === ROUTES.zodiacSigns && (
+        <Container className="mt-6 mb-10">
+          <ZodiacDirectory />
+        </Container>
+      )}
+
       <Container className="mt-6">
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="space-y-10 lg:col-span-2">
@@ -198,7 +205,7 @@ export default async function CategoryPage({
               </section>
             ))}
 
-            {hasEntries && (
+            {hasEntries && url !== ROUTES.zodiacSigns && (
               <section aria-labelledby="entries-heading">
                 <div className="flex items-center gap-3">
                   <h2

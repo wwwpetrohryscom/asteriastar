@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, constellationDiscoveryPath } from "@/lib/routes";
 import type { NavColumn } from "@/lib/navigation";
 
 // Keep the full subject directory on one crawlable page instead of serializing it in every header.
@@ -10,6 +10,8 @@ export const directory: NavColumn[] = [
       { name: "Galaxies", href: ROUTES.galaxies },
       { name: "Deep Sky", href: ROUTES.deepSky },
       { name: "Constellations", href: ROUTES.constellations },
+      { name: "Zodiac constellations", href: constellationDiscoveryPath("zodiac") },
+      { name: "Zodiac signs (astrology)", href: ROUTES.zodiacSigns },
       { name: "Deep Sky Objects Encyclopedia", href: ROUTES.deepSkyEncyclopedia },
       { name: "Stellar Astrophysics Deep-Dive", href: ROUTES.stellarAstrophysics },
       { name: "Galactic Astronomy & the Milky Way", href: ROUTES.galacticAstronomy },

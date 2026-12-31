@@ -49,6 +49,7 @@ export const ROUTES = {
   images: "/images",
   rockets: "/rockets",
   constellations: "/constellations",
+  zodiacSigns: "/astrology/zodiac-signs",
   satellites: "/satellites",
   asteroids: "/asteroids",
   comets: "/comets",

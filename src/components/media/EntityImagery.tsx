@@ -25,17 +25,7 @@ export function EntityImagery({
   skip?: number;
   className?: string;
 }) {
-  let assets = getImagesForEntity(entityId);
-  let resolvedHeading = heading;
-  // Astrology signs carry no photograph of their own — show the sky image of the
-  // constellation of the same name (Aries → constellation:aries, …).
-  if (assets.length === 0 && entityId.startsWith("astrology_sign:")) {
-    const con = getImagesForEntity(`constellation:${entityId.split(":")[1]}`);
-    if (con.length > 0) {
-      assets = con;
-      if (heading === "Imagery") resolvedHeading = "The constellation";
-    }
-  }
+  const assets = getImagesForEntity(entityId);
   if (assets.length === 0) return null;
 
   const hero = assets[0];
@@ -63,10 +53,10 @@ export function EntityImagery({
   return (
     <>
       {items.length > 0 && (
-        <section className={className} aria-label={resolvedHeading}>
+        <section className={className} aria-label={heading}>
           <h2 className="mb-4 flex items-center gap-2.5 font-display text-2xl font-bold sm:text-3xl">
             {skip > 0 && <span aria-hidden className="inline-block h-4 w-1 rounded-full bg-nasa-red" />}
-            {resolvedHeading}
+            {heading}
           </h2>
           <MediaLightbox items={items} />
         </section>
