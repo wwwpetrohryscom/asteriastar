@@ -4,21 +4,20 @@
   color-scheme: light;
   --color-bg: #fff;
   --color-bg-elevated: #fff;
-  --color-surface: #f6f7fa;
+  --color-surface: #fff;
   --color-fg: #15171c;
   --color-muted: #363b45;
   --color-faint: #515966;
   --color-white: #171a20;
   --color-silver: #343c47;
-  --color-nasa: #c41125;
-  --color-nasa-red: #d20d24;
+  --color-nasa: #e00000;
+  --color-nasa-red: var(--color-nasa);
   --color-success: #08733c;
   --color-success-strong: #076632;
   --color-amber-400: #904300;
-  --color-red-400: #b51a29;
-  --ecosystem-bg: #f7f8fa;
+  --color-red-400: var(--color-nasa);
+  --ecosystem-bg: #fff;
   --accent: var(--color-nasa);
-  --surface-shadow: 0 6px 24px rgb(23 26 32 / 6%);
 }
 
 :root[data-theme="dark"] .to-dark,
@@ -27,7 +26,7 @@
 }
 
 :root:not([data-theme="dark"]) header.sticky {
-  background: rgb(255 255 255 / 96%);
+  background: #fff;
   border-color: #e3e5e9;
 }
 :root:not([data-theme="dark"]) footer {
@@ -38,7 +37,16 @@
 }
 :root:not([data-theme="dark"]) ::selection {
   color: #fff;
-  background: #ad1021;
+  background: var(--color-nasa);
+}
+
+/* Solid accents for outlined badges, filters and callouts. */
+:root:not([data-theme="dark"]) :is([class^="bg-nasa/"], [class*=" bg-nasa/"], [class*=" bg-nasa-red/"]):not(.on-photo) {
+  background-color: #fff;
+  border-color: var(--color-nasa);
+}
+:root:not([data-theme="dark"]) :is(a, button)[class*="hover:border-nasa/"]:hover {
+  border-color: var(--color-nasa);
 }
 
 /* Preserve the native sky colors and contrast inside photographs and charts. */
@@ -61,19 +69,19 @@
 }
 :root:not([data-theme="dark"]) .sky-backdrop { display: none; }
 :root:not([data-theme="dark"]) .section-intro {
-  background: linear-gradient(110deg, #fff 45%, #fff5f5);
+  background: #fff;
 }
 :root:not([data-theme="dark"]) :is(.panel, .scientific-card, .sign-panel) {
   background: #fff;
   border-color: #dce0e6;
-  box-shadow: var(--surface-shadow);
+  box-shadow: none;
 }
 :root:not([data-theme="dark"]) .scientific-card::before { display: none; }
 :root:not([data-theme="dark"]) :is(a.scientific-card, a.sign-panel):hover {
   border-color: var(--color-nasa);
-  background: #fff8f8;
+  background: #fff;
 }
-:root:not([data-theme="dark"]) .scientific-table th { background: #f5f6f8; }
+:root:not([data-theme="dark"]) .scientific-table th { background: #fff; }
 :root:not([data-theme="dark"]) .scientific-table :is(th, td) { border-color: #e3e5e9; }
 :root:not([data-theme="dark"]) :is(select, textarea, pre, input.bg-black\/40) {
   background: var(--color-surface);
@@ -82,22 +90,22 @@
 :root:not([data-theme="dark"]) :is(input, select, textarea):not(.bg-transparent) {
   border-color: #9da5b0;
 }
-:root:not([data-theme="dark"]) :is(.shadow-2xl, .shadow-xl) { box-shadow: var(--surface-shadow); }
+:root:not([data-theme="dark"]) :is(.shadow-2xl, .shadow-xl, .bg-nasa-red, .featured-card) { box-shadow: none; }
 :root:not([data-theme="dark"]) .hero-search {
   background: #fff;
   border-color: #b6bcc5;
-  box-shadow: 0 6px 22px rgb(34 39 48 / 9%);
+  box-shadow: none;
 }
 :root:not([data-theme="dark"]) .hero-search:focus-within { border-color: var(--color-nasa); }
 :root:not([data-theme="dark"]) .hero-search button {
   background: var(--color-nasa-red);
   color: #fff;
 }
-:root:not([data-theme="dark"]) .hero-search button:hover { background: #af0e20; }
+:root:not([data-theme="dark"]) .hero-search button:hover { background: #aa0000; }
 
 /* Frame the real photographs on white, without washing out their colors. */
 :root:not([data-theme="dark"]) .sky-intro {
-  background: radial-gradient(ellipse at 87% 45%, #fff1f2, transparent 53%);
+  background: #fff;
 }
 :root:not([data-theme="dark"]) .sky-intro h1 span { color: var(--color-nasa-red); }
 :root:not([data-theme="dark"]) :is(.sky-image, .catalog-image) {
@@ -109,7 +117,6 @@
   transform: translateY(-50%);
   border-radius: 50%;
   background: #0b0c10;
-  box-shadow: 0 0 0 12px white, 0 0 0 13px #d5d9de;
 }
 :root:not([data-theme="dark"]) :is(.sky-image, .catalog-image) img { border-radius: 50%; }
 :root:not([data-theme="dark"]) :is(.sky-image, .catalog-image) > div { display: none; }
@@ -117,7 +124,7 @@
   content: "";
   position: absolute;
   inset: -6%;
-  border: 1px solid #e8b7bc;
+  border: 1px solid var(--color-nasa);
   border-radius: 50%;
 }
 :root:not([data-theme="dark"]) :is(.sky-image, .catalog-image)::after {
@@ -132,7 +139,7 @@
 }
 :root:not([data-theme="dark"]) :is(.sky-credit,.catalog-credit) {
   color: #454d58;
-  background: rgb(255 255 255 / 96%);
+  background: #fff;
   padding: .3rem .6rem;
   border-radius: .45rem;
 }
@@ -158,7 +165,6 @@
     width: 31vw;
     top: calc(4.5rem + 8vw);
     right: 4vw;
-    box-shadow: 0 0 0 4px white, 0 0 0 5px #d5d9de;
   }
   :root:not([data-theme="dark"]) .sky-intro h1 + p { margin-top: max(3rem, 10vw); }
   :root:not([data-theme="dark"]) .catalog-image,

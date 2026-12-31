@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { CatalogCards } from "@/components/catalog/CatalogCards";
 import { HeroSearch } from "@/components/site/HeroSearch";
 import { KnowledgeGraphPreview } from "@/components/graph/KnowledgeGraphPreview";
+import { GoogleFavorites } from "@/components/home/GoogleFavorites";
 import { PhotoOfDay } from "@/components/home/PhotoOfDay";
 import { JournalLatest } from "@/components/home/JournalLatest";
 import { getAllSections } from "@/lib/content/registry";
@@ -108,6 +109,7 @@ export default function HomePage() {
               <Link key={href} href={href} className="py-1 underline decoration-white/40 underline-offset-4 hover:decoration-white">{label}</Link>
             ))}
           </div>
+          <GoogleFavorites />
           {hero && <Link href={deepSkyPath("messier-31")} className="sky-credit absolute right-5 bottom-4 text-xs text-faint hover:underline sm:right-8 sm:bottom-7 sm:text-right">
             M31 · Andromeda Galaxy ↗
             <span className="mt-1 hidden text-[11px] text-white/65 sm:block">{hero.credit}</span>
@@ -141,7 +143,7 @@ export default function HomePage() {
             const img = pic(f.id);
             if (!img) return null;
             return (
-              <Link key={f.id} href={f.href} className="group flex flex-col overflow-hidden rounded-lg border border-silver/12 bg-bg-elevated/80 shadow-[0_16px_60px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-0.5 hover:border-nasa/50">
+              <Link key={f.id} href={f.href} className="featured-card group flex flex-col overflow-hidden rounded-lg border border-silver/12 bg-bg-elevated/80 shadow-[0_16px_60px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-0.5 hover:border-nasa/50">
                 <div className="relative aspect-[16/11] overflow-hidden bg-black">
                   <Image src={img.url} alt={img.alt} fill sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw" placeholder={img.blurDataURL ? "blur" : "empty"} blurDataURL={img.blurDataURL} className="object-cover transition duration-700 group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
