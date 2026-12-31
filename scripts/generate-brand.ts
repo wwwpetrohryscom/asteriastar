@@ -64,10 +64,12 @@ async function main() {
   writeFileSync(join(ROOT, "public/logo.svg"), markSvg + "\n");
 
   // Raster PNGs
-  await png(180).toFile(join(ROOT, "src/app/apple-icon.png"));
+  // Home-screen launchers supply their own masks and need opaque edges.
+  const tile = (size: number) => png(size).flatten({ background: "#160612" });
+  await tile(180).toFile(join(ROOT, "src/app/apple-icon.png"));
   await png(192).toFile(join(ROOT, "public/icons/icon-192.png"));
   await png(512).toFile(join(ROOT, "public/icons/icon-512.png"));
-  await png(512).toFile(join(ROOT, "public/icons/maskable-512.png"));
+  await tile(512).toFile(join(ROOT, "public/icons/maskable-512.png"));
   await png(512).toFile(join(ROOT, "public/brand/mark-512.png"));
 
   // favicon.ico (16/32/48)
